@@ -31,7 +31,10 @@ MINIO_CONFIG = {
     "access-key": "minio",
     "secret-key": "minio-secret-key",
 }
-MINIO_CLIENT_IMAGE = "quay.io/minio/mc"
+MINIO_CLIENT_IMAGE = (
+    "cgr.dev/chainguard/minio-client:latest-dev"
+    "@sha256:0b0ef71274e98b46242ba906e791ef63a8e34e7f563f1bfaf41a8fa6d1da12a1"
+)
 
 
 async def run_probe_pod(ops_test: OpsTest, pod_name: str, image: str, command: tuple):
@@ -85,6 +88,7 @@ async def test_build_and_deploy(ops_test: OpsTest, request):
         entity_url=entity_url,
         resources=resources,
         config=MINIO_CONFIG,
+        trust=True,
     )
     await ops_test.model.wait_for_idle(timeout=60 * 10)
 
